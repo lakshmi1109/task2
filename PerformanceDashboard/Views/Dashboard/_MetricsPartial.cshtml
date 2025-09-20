@@ -1,0 +1,48 @@
+﻿@model PerformanceDashboard.Models.DashboardViewModel
+
+<div class="row">
+    <!-- Request Count Card -->
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 shadow-sm">
+            <div class="card-header">
+                <i class="fas fa-server"></i> Request Count
+            </div>
+            <div class="card-body text-center">
+                <h2 class="card-title display-3">@Model.RequestCount.ToString("N0")</h2>
+                <p class="card-text">Requests / 20s</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CPU Usage Card -->
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3 shadow-sm">
+            <div class="card-header">
+                <i class="fas fa-microchip"></i> CPU Utilization
+            </div>
+            <div class="card-body text-center">
+                <h2 class="card-title display-3">@Model.CpuUsagePercent.ToString("N1")%</h2>
+                <p class="card-text">Current Usage</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Usage Card -->
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 shadow-sm">
+            <div class="card-header">
+                <i class="fas fa-memory"></i> Memory Usage
+            </div>
+            <div class="card-body text-center">
+                <h2 class="card-title display-3">@Model.MemoryUsageMb.ToString("N0")</h2>
+                <p class="card-text">Megabytes (MB)</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12 text-center">
+        <p class="text-muted">Last Updated: @Model.LastUpdated.ToLocalTime().ToString("F")</p>
+    </div>
+</div>
+
